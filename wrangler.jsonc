@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "first-sentence",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "first-sentence-db",
+      "database_id": "54b695db-a9f6-4a5a-b192-a733f44b6a83"
+    }
+  ],
+  // FIREBASE_API_KEY, FIREBASE_FALLBACK_API_KEY, VAULT_SECRET 등은
+  // 로컬에서는 .dev.vars, 배포 환경에서는 Cloudflare Secrets(wrangler secret put)로 주입합니다.
+  "vars": {
+    "FIREBASE_AUTH_DOMAIN": "first-sentence-kr.firebaseapp.com",
+    "FIREBASE_PROJECT_ID": "first-sentence-kr",
+    "FIREBASE_FALLBACK_AUTH_DOMAIN": "sumshare-2025.firebaseapp.com",
+    "FIREBASE_FALLBACK_PROJECT_ID": "sumshare-2025"
+  }
+}
